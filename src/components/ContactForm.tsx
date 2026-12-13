@@ -174,24 +174,34 @@ export default function ContactForm() {
 				</div>
 			</div>
 			{status.type !== "success" && (
-				<div className="border-border/40 bg-surface/20 flex flex-wrap items-center justify-end gap-3 border-t px-5 py-4 sm:px-8">
-					<button
-						type="submit"
-						disabled={isSubmitting}
-						className="text-foreground border-border bg-background hover:border-muted hover:bg-surface focus-visible:outline-border rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-1 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50">
-						{isSubmitting ? "Sending…" : "Send message"}
-					</button>
+				<div className="flex flex-wrap items-center justify-end gap-3 px-4 pb-4 sm:px-6 sm:pb-6">
 					<div
 						role="status"
 						aria-live="polite"
 						aria-atomic="true"
 						className={
-							status.type === "error"
-								? "text-sm text-red-700 dark:text-red-400"
-								: "text-foreground text-sm"
+							status.type === "error" ? "mr-auto text-sm text-red-700 dark:text-red-400" : "sr-only"
 						}>
 						{status.type === "error" ? status.message : ""}
 					</div>
+					<button
+						type="submit"
+						disabled={isSubmitting}
+						className="text-foreground border-border bg-background hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-1 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50">
+						<span>{isSubmitting ? "Sending…" : "Send message"}</span>
+						<svg
+							aria-hidden="true"
+							viewBox="0 0 24 24"
+							fill="none"
+							stroke="currentColor"
+							strokeWidth="2"
+							strokeLinecap="round"
+							strokeLinejoin="round"
+							className="h-3.5 w-3.5">
+							<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
+							<path d="m21.854 2.147-10.94 10.939" />
+						</svg>
+					</button>
 				</div>
 			)}
 		</form>
