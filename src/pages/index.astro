@@ -1,11 +1,13 @@
 ---
 import { getCollection } from "astro:content";
+import NoteList from "../components/NoteList.astro";
 import PageLayout from "../layouts/PageLayout.astro";
-import { formatDate } from "../utils/format-date";
 
-const posts = (await getCollection("blog")).sort((a, b) => {
-	return new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf();
-});
+const latestPosts = (await getCollection("blog"))
+	.sort((a, b) => {
+		return new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf();
+	})
+	.slice(0, 3);
 ---
 
 <PageLayout>
@@ -40,28 +42,17 @@ const posts = (await getCollection("blog")).sort((a, b) => {
 		</div>
 	</section>
 
-	<section aria-labelledby="notes-heading">
-		<h2 id="notes-heading" class="mb-6 text-xs font-semibold tracking-wider text-subtle uppercase">
-			Notes
-		</h2>
-		<ul class="space-y-8">
-			{
-				posts.map((post) => (
-					<li class="flex flex-col gap-y-1">
-						<a
-							class="block text-muted transition hover:text-foreground"
-							href={`/${post.slug}`}>
-							<h3 class="text-sm text-foreground">{post.data.title}</h3>
-						</a>
-						{post.data.excerpt && <p class="text-xs text-muted">{post.data.excerpt}</p>}
-						<time
-							class="text-xs text-subtle"
-							datetime={post.data.date.toISOString()}>
-							{formatDate(post.data.date)}
-						</time>
-					</li>
-				))
-			}
-		</ul>
+	<section aria-labelledby="notes-heading" class="space-y-8">
+		<div class="flex items-baseline justify-between gap-4">
+			<h2 id="notes-heading" class="text-xs font-semibold tracking-wider text-subtle uppercase">
+				Latest notes
+			</h2>
+			<a
+				href="/notes"
+				class="text-xs font-medium text-subtle transition hover:text-heading">
+				All notes &rarr;
+			</a>
+		</div>
+		<NoteList posts={latestPosts} headingTag="h3" />
 	</section>
 </PageLayout>

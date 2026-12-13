@@ -1,0 +1,32 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { formatDate } from "../utils/format-date";
+
+type Props = {
+	posts: CollectionEntry<"blog">[];
+	headingTag?: "h2" | "h3";
+};
+
+const { posts, headingTag = "h2" } = Astro.props;
+const Heading = headingTag;
+---
+
+<ul class="space-y-8">
+	{
+		posts.map((post) => (
+			<li class="flex flex-col gap-y-1">
+				<a
+					class="block text-muted transition hover:text-foreground"
+					href={`/${post.slug}`}>
+					<Heading class="text-sm text-foreground">{post.data.title}</Heading>
+				</a>
+				{post.data.excerpt && <p class="text-xs text-muted">{post.data.excerpt}</p>}
+				<time
+					class="text-xs text-subtle"
+					datetime={post.data.date.toISOString()}>
+					{formatDate(post.data.date)}
+				</time>
+			</li>
+		))
+	}
+</ul>
