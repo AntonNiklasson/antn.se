@@ -9,25 +9,59 @@ const posts = (await getCollection("blog")).sort((a, b) => {
 ---
 
 <PageLayout>
-	<ul class="space-y-8">
-		{
-			posts.map((post) => (
-				<li class="flex flex-col gap-y-1">
+	<section class="mb-12 border-b border-border/50 pb-10">
+		<div class="flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-6">
+			<img
+				src="/anton.jpg"
+				alt="Anton Niklasson holding a camera outdoors"
+				width="80"
+				height="80"
+				class="h-20 w-20 shrink-0 rounded-full border border-border/60 object-cover shadow-xs"
+			/>
+			<div class="space-y-2">
+				<p class="font-handwritten text-2xl text-heading">Hey, I’m Anton.</p>
+				<p class="text-sm leading-relaxed text-muted">
+					Product engineer in Stockholm, currently building at{" "}
 					<a
-						class="block text-muted transition hover:text-foreground"
-						href={`/${post.slug}`}>
-						<h2 class="text-sm text-foreground">{post.data.title}</h2>
+						href="https://sana.ai"
+						class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+						>Sana</a
+					>. I care about thoughtful UI, how teams work together, and tinkering with tools and AI
+					workflows. This is where I collect notes along the way.
+				</p>
+				<p class="pt-0.5 text-xs">
+					<a
+						href="/about"
+						class="font-medium text-subtle transition hover:text-heading">
+						More about me &rarr;
 					</a>
-					{post.data.excerpt && (
-						<p class="text-xs text-muted">{post.data.excerpt}</p>
-					)}
-					<time
-						class="text-xs text-subtle"
-						datetime={post.data.date.toISOString()}>
-						{formatDate(post.data.date)}
-					</time>
-				</li>
-			))
-		}
-	</ul>
+				</p>
+			</div>
+		</div>
+	</section>
+
+	<section aria-labelledby="notes-heading">
+		<h2 id="notes-heading" class="mb-6 text-xs font-semibold tracking-wider text-subtle uppercase">
+			Notes
+		</h2>
+		<ul class="space-y-8">
+			{
+				posts.map((post) => (
+					<li class="flex flex-col gap-y-1">
+						<a
+							class="block text-muted transition hover:text-foreground"
+							href={`/${post.slug}`}>
+							<h3 class="text-sm text-foreground">{post.data.title}</h3>
+						</a>
+						{post.data.excerpt && <p class="text-xs text-muted">{post.data.excerpt}</p>}
+						<time
+							class="text-xs text-subtle"
+							datetime={post.data.date.toISOString()}>
+							{formatDate(post.data.date)}
+						</time>
+					</li>
+				))
+			}
+		</ul>
+	</section>
 </PageLayout>
