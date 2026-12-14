@@ -5,6 +5,9 @@ const sentWindowMs = 5 * 60 * 1000;
 
 const draftKey = "contact-form-draft";
 const draftFields = ["name", "contact", "message"] as const;
+const maxMessageLength = 1000;
+const counterShowThreshold = 800;
+const counterWarningThreshold = 950;
 
 const greetings = ["Hi Anton,", "Hey Anton,", "Hello Anton,", "Hi there, Anton,"];
 const replyPhrases = ["You can reach me at", "Find me at", "Drop me a reply at", "My email is"];
@@ -15,6 +18,12 @@ export default function ContactForm() {
 	const [greeting, setGreeting] = useState(greetings[0]);
 	const [replyPhrase, setReplyPhrase] = useState(replyPhrases[0]);
 	const [hasContent, setHasContent] = useState(false);
+	const [messageLength, setMessageLength] = useState(0);
+
+	const remainingChars = maxMessageLength - messageLength;
+	const isOverLimit = remainingChars < 0;
+	const showCounter = messageLength > counterShowThreshold;
+	const isCounterWarning = messageLength > counterWarningThreshold;
 
 	const resizeMessage = () => {
 		const el = messageRef.current;
@@ -27,6 +36,7 @@ export default function ContactForm() {
 		if (!formRef.current) return;
 		const data = new FormData(formRef.current);
 		setHasContent(draftFields.some((name) => String(data.get(name) ?? "").trim().length > 0));
+		setMessageLength(String(data.get("message") ?? "").length);
 	};
 
 	useEffect(() => {
@@ -50,7 +60,7 @@ export default function ContactForm() {
 						(field instanceof HTMLInputElement || field instanceof HTMLTextAreaElement) &&
 						typeof draft[name] === "string"
 					) {
-						field.value = draft[name].slice(0, field.maxLength);
+						field.value = field.maxLength > 0 ? draft[name].slice(0, field.maxLength) : draft[name];
 					}
 				}
 			}
@@ -74,6 +84,7 @@ export default function ContactForm() {
 		if (!formRef.current) return;
 		const data = new FormData(formRef.current);
 		setHasContent(draftFields.some((name) => String(data.get(name) ?? "").trim().length > 0));
+		setMessageLength(String(data.get("message") ?? "").length);
 		const draft = Object.fromEntries(draftFields.map((name) => [name, data.get(name)]));
 		try {
 			localStorage.setItem(draftKey, JSON.stringify(draft));
@@ -85,7 +96,7 @@ export default function ContactForm() {
 	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
-		if (isSubmitting || status.type === "success" || !hasContent) return;
+		if (isSubmitting || status.type === "success" || !hasContent || isOverLimit) return;
 		const form = e.currentTarget;
 		setIsSubmitting(true);
 		setStatus({ type: null, message: "" });
@@ -100,6 +111,7 @@ export default function ContactForm() {
 			if (response.ok) {
 				form.reset();
 				setHasContent(false);
+				setMessageLength(0);
 				resizeMessage();
 				try {
 					localStorage.setItem(sentKey, String(Date.now()));
@@ -155,7 +167,6 @@ export default function ContactForm() {
 						id="message"
 						name="message"
 						required
-						maxLength={1000}
 						rows={4}
 						placeholder="What’s on your mind?"
 						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl focus:outline-none"
@@ -206,14 +217,23 @@ export default function ContactForm() {
 						}>
 						{status.type === "error" ? status.message : ""}
 					</div>
+					{showCounter && (
+						<span
+							aria-live="polite"
+							className={`text-xs tabular-nums transition-colors ${
+								isCounterWarning ? "font-medium text-red-600 dark:text-red-400" : "text-subtle"
+							}`}>
+							{remainingChars}
+						</span>
+					)}
 					<button
 						type="submit"
-						disabled={isSubmitting}
+						disabled={isSubmitting || isOverLimit}
 						tabIndex={hasContent ? 0 : -1}
 						aria-hidden={!hasContent}
-						className={`text-foreground border-border bg-background/80 hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50 ${
-							hasContent ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
-						}`}>
+						className={`text-foreground border-border bg-background/80 hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 disabled:opacity-40 ${
+							isSubmitting ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
+						} ${hasContent ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"}`}>
 						<span>{isSubmitting ? "Sending…" : "Send"}</span>
 						<svg
 							aria-hidden="true"
