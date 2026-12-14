@@ -214,7 +214,7 @@ export default function ContactForm() {
 						className={`text-foreground border-border bg-background/80 hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50 ${
 							hasContent ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
 						}`}>
-						<span>{isSubmitting ? "Sending…" : "Send message"}</span>
+						<span>{isSubmitting ? "Sending…" : "Send"}</span>
 						<svg
 							aria-hidden="true"
 							viewBox="0 0 24 24"
@@ -224,8 +224,8 @@ export default function ContactForm() {
 							strokeLinecap="round"
 							strokeLinejoin="round"
 							className="h-3.5 w-3.5">
-							<path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z" />
-							<path d="m21.854 2.147-10.94 10.939" />
+							<path d="M4 5l16 7-16 7 3-7-3-7z" />
+							<path d="M7 12h6" />
 						</svg>
 					</button>
 				</div>
