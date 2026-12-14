@@ -7,14 +7,16 @@ import PageLayout from "../layouts/PageLayout.astro";
 	summary="Product engineer based in Stockholm, building at Sana Labs and writing notes on engineering, AI, productivity, and ideas.">
 	<article class="space-y-12">
 		<header class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
-			<div class="contact-paper shrink-0 p-1.5">
-				<img
-					src="/anton.jpg"
-					alt="Anton Niklasson holding a camera outdoors"
-					width="144"
-					height="144"
-					class="h-32 w-32 rounded-[2px] object-cover sm:h-36 sm:w-36"
-				/>
+			<div class="about-photo-stage shrink-0">
+				<div class="about-photo-frame">
+					<img
+						src="/anton.jpg"
+						alt="Anton Niklasson holding a camera outdoors"
+						width="144"
+						height="144"
+						class="block h-32 w-32 rounded-[1px] object-cover sm:h-36 sm:w-36"
+					/>
+				</div>
 			</div>
 
 			<div class="space-y-3">
@@ -93,3 +95,31 @@ import PageLayout from "../layouts/PageLayout.astro";
 		</div>
 	</article>
 </PageLayout>
+
+<style>
+	.about-photo-stage {
+		perspective: 550px;
+	}
+
+	.about-photo-frame {
+		background: #ffffff;
+		padding: 6px 6px 14px;
+		border-radius: 2px;
+		border: 1px solid rgb(0 0 0 / 0.08);
+		box-shadow:
+			0 12px 26px -10px rgb(0 0 0 / 0.28),
+			0 3px 8px -2px rgb(0 0 0 / 0.12);
+		transform: rotateY(14deg) rotateX(3deg) rotateZ(-2.5deg);
+		transform-style: preserve-3d;
+		transition:
+			transform 300ms ease,
+			box-shadow 300ms ease;
+	}
+
+	.about-photo-frame:hover {
+		transform: rotateY(4deg) rotateX(1deg) rotateZ(-0.5deg);
+		box-shadow:
+			0 16px 32px -10px rgb(0 0 0 / 0.32),
+			0 4px 10px -2px rgb(0 0 0 / 0.14);
+	}
+</style>
