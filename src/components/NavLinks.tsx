@@ -1,8 +1,8 @@
 import { twMerge } from "tailwind-merge";
 
 const links = [
-	{ label: "notes", url: "/notes" },
 	{ label: "about", url: "/about" },
+	{ label: "notes", url: "/notes" },
 	{ label: "resume", url: "/resume" },
 	{ label: "contact", url: "/contact" },
 ];
