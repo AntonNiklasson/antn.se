@@ -13,6 +13,13 @@ export default function ContactForm() {
 	const formRef = useRef<HTMLFormElement>(null);
 	const [greeting, setGreeting] = useState(greetings[0]);
 	const [replyPhrase, setReplyPhrase] = useState(replyPhrases[0]);
+	const [hasContent, setHasContent] = useState(false);
+
+	const checkHasContent = () => {
+		if (!formRef.current) return;
+		const data = new FormData(formRef.current);
+		setHasContent(draftFields.some((name) => String(data.get(name) ?? "").trim().length > 0));
+	};
 
 	useEffect(() => {
 		try {
@@ -44,6 +51,7 @@ export default function ContactForm() {
 		}
 		setGreeting(greetings[Math.floor(Math.random() * greetings.length)]);
 		setReplyPhrase(replyPhrases[Math.floor(Math.random() * replyPhrases.length)]);
+		checkHasContent();
 	}, []);
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -55,6 +63,7 @@ export default function ContactForm() {
 	const saveDraft = () => {
 		if (!formRef.current) return;
 		const data = new FormData(formRef.current);
+		setHasContent(draftFields.some((name) => String(data.get(name) ?? "").trim().length > 0));
 		const draft = Object.fromEntries(draftFields.map((name) => [name, data.get(name)]));
 		try {
 			localStorage.setItem(draftKey, JSON.stringify(draft));
@@ -66,7 +75,7 @@ export default function ContactForm() {
 	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
-		if (isSubmitting || status.type === "success") return;
+		if (isSubmitting || status.type === "success" || !hasContent) return;
 		const form = e.currentTarget;
 		setIsSubmitting(true);
 		setStatus({ type: null, message: "" });
@@ -80,6 +89,7 @@ export default function ContactForm() {
 
 			if (response.ok) {
 				form.reset();
+				setHasContent(false);
 				try {
 					localStorage.setItem(sentKey, String(Date.now()));
 					localStorage.removeItem(draftKey);
@@ -104,8 +114,8 @@ export default function ContactForm() {
 		}
 	};
 
-	const fieldClass =
-		"font-handwritten w-full rounded-none border-0 bg-background p-1 text-xl text-foreground transition placeholder:text-subtle focus:bg-surface/50 focus:outline-none";
+	const inlineFieldClass =
+		"font-handwritten w-full rounded-none border-0 border-b border-dashed border-border/50 bg-transparent px-0.5 py-0.5 text-xl text-foreground transition placeholder:text-subtle/70 focus:border-muted focus:outline-none";
 
 	return (
 		<form
@@ -120,10 +130,10 @@ export default function ContactForm() {
 					<p className="text-muted text-sm leading-relaxed">
 						Your message is on its way. I’ll get back to you soon.
 					</p>
-					<p className="font-handwritten text-muted pt-3 text-xl">— Anton</p>
+					<p className="font-handwritten text-muted pt-3 text-xl">Anton</p>
 				</div>
 			)}
-			<div hidden={status.type === "success"} className="space-y-4 p-5 sm:space-y-5 sm:p-8">
+			<div hidden={status.type === "success"} className="space-y-5 p-6 sm:space-y-6 sm:p-9">
 				<p className="font-handwritten text-foreground text-xl">{greeting}</p>
 				<div>
 					<label htmlFor="message" className="sr-only">
@@ -136,10 +146,10 @@ export default function ContactForm() {
 						maxLength={1000}
 						rows={4}
 						placeholder="What’s on your mind?"
-						className={`${fieldClass} block min-h-24 resize-none`}
+						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none border-0 bg-transparent p-0 text-xl focus:outline-none"
 					/>
 				</div>
-				<div className="font-handwritten flex flex-col items-start gap-0 text-xl sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-2">
+				<div className="font-handwritten flex flex-col items-start gap-1 text-xl sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
 					<label htmlFor="contact" className="text-muted">
 						{replyPhrase}
 					</label>
@@ -151,7 +161,7 @@ export default function ContactForm() {
 						placeholder="you@example.com"
 						required
 						maxLength={100}
-						className={`${fieldClass} max-w-64 min-w-0 sm:flex-1 sm:basis-48`}
+						className={`${inlineFieldClass} max-w-64 min-w-0 sm:flex-1 sm:basis-48`}
 					/>
 				</div>
 				<div className="font-handwritten space-y-1 text-xl">
@@ -165,7 +175,7 @@ export default function ContactForm() {
 						placeholder="Your name"
 						required
 						maxLength={100}
-						className={`${fieldClass} block max-w-52`}
+						className={`${inlineFieldClass} block max-w-52`}
 					/>
 				</div>
 				<div className="hidden" aria-hidden="true">
@@ -174,7 +184,7 @@ export default function ContactForm() {
 				</div>
 			</div>
 			{status.type !== "success" && (
-				<div className="flex flex-wrap items-center justify-end gap-3 px-4 pb-4 sm:px-6 sm:pb-6">
+				<div className="flex min-h-12 flex-wrap items-center justify-end gap-3 px-6 pb-6 sm:px-9 sm:pb-7">
 					<div
 						role="status"
 						aria-live="polite"
@@ -187,7 +197,11 @@ export default function ContactForm() {
 					<button
 						type="submit"
 						disabled={isSubmitting}
-						className="text-foreground border-border bg-background hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition focus-visible:outline-1 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50">
+						tabIndex={hasContent ? 0 : -1}
+						aria-hidden={!hasContent}
+						className={`text-foreground border-border bg-background/80 hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 disabled:cursor-wait disabled:opacity-50 ${
+							hasContent ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
+						}`}>
 						<span>{isSubmitting ? "Sending…" : "Send message"}</span>
 						<svg
 							aria-hidden="true"
