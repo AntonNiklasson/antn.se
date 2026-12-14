@@ -7,7 +7,6 @@ const draftKey = "contact-form-draft";
 const draftFields = ["name", "contact", "message"] as const;
 const maxMessageLength = 1000;
 const counterShowThreshold = 800;
-const counterWarningThreshold = 950;
 
 const greetings = ["Hi Anton,", "Hey Anton,", "Hello Anton,", "Hi there, Anton,"];
 const replyPhrases = ["You can reach me at", "Find me at", "Drop me a reply at", "My email is"];
@@ -23,7 +22,6 @@ export default function ContactForm() {
 	const remainingChars = maxMessageLength - messageLength;
 	const isOverLimit = remainingChars < 0;
 	const showCounter = messageLength > counterShowThreshold;
-	const isCounterWarning = messageLength > counterWarningThreshold;
 
 	const resizeMessage = () => {
 		const el = messageRef.current;
@@ -175,7 +173,7 @@ export default function ContactForm() {
 						<p
 							aria-live="polite"
 							className={`mt-1 text-right text-xs tabular-nums transition-colors ${
-								isCounterWarning ? "font-medium text-red-600 dark:text-red-400" : "text-subtle"
+								isOverLimit ? "font-medium text-red-600 dark:text-red-400" : "text-subtle"
 							}`}>
 							{remainingChars}
 						</p>
@@ -222,9 +220,11 @@ export default function ContactForm() {
 						aria-live="polite"
 						aria-atomic="true"
 						className={
-							status.type === "error" ? "mr-auto text-sm text-red-700 dark:text-red-400" : "sr-only"
+							status.type === "error" || isOverLimit
+								? "mr-auto text-xs text-red-600 dark:text-red-400"
+								: "sr-only"
 						}>
-						{status.type === "error" ? status.message : ""}
+						{isOverLimit ? "Message is a bit too long." : status.type === "error" ? status.message : ""}
 					</div>
 					<button
 						type="submit"
