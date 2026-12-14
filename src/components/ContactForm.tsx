@@ -74,6 +74,7 @@ export default function ContactForm() {
 		type: "success" | "error" | null;
 		message: string;
 	}>({ type: null, message: "" });
+	const showNotice = isOverLimit || status.type === "error";
 
 	const saveDraft = () => {
 		resizeMessage();
@@ -167,13 +168,19 @@ export default function ContactForm() {
 						placeholder="What’s on your mind?"
 						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl focus:outline-none"
 					/>
-					{isOverLimit && (
-						<p
-							aria-live="polite"
-							className="mt-1 text-right text-xs font-medium text-red-600 tabular-nums dark:text-red-400">
-							{remainingChars}
-						</p>
-					)}
+					<div
+						aria-hidden={!isOverLimit}
+						className={`grid transition-[grid-template-rows,opacity] duration-300 ease-out ${
+							isOverLimit ? "grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+						}`}>
+						<div className="overflow-hidden">
+							<p
+								aria-live="polite"
+								className="pt-1 text-right text-xs font-medium text-red-600 tabular-nums dark:text-red-400">
+								{remainingChars}
+							</p>
+						</div>
+					</div>
 				</div>
 				<div className="font-handwritten flex flex-col items-start gap-1 text-xl sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
 					<label htmlFor="contact" className="text-muted">
@@ -211,23 +218,22 @@ export default function ContactForm() {
 			</div>
 			{status.type !== "success" && (
 				<div className="flex min-h-12 flex-wrap items-center justify-end gap-3 px-6 pb-6 sm:px-9 sm:pb-7">
-					<div
+					<p
 						role="status"
 						aria-live="polite"
 						aria-atomic="true"
-						className={
-							status.type === "error" || isOverLimit
-								? "mr-auto text-xs text-red-600 dark:text-red-400"
-								: "sr-only"
-						}>
-						{isOverLimit ? "Message is a bit too long." : status.type === "error" ? status.message : ""}
-					</div>
+						aria-hidden={!showNotice}
+						className={`mr-auto text-xs text-red-600 transition-all duration-300 ease-out dark:text-red-400 ${
+							showNotice ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"
+						}`}>
+						{status.type === "error" && !isOverLimit ? status.message : "Message is a bit too long."}
+					</p>
 					<button
 						type="submit"
 						disabled={isSubmitting || isOverLimit}
 						tabIndex={hasContent ? 0 : -1}
 						aria-hidden={!hasContent}
-						className={`text-foreground border-border bg-background/80 hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition duration-200 focus-visible:outline-1 focus-visible:outline-offset-2 disabled:opacity-40 ${
+						className={`text-foreground border-border bg-background/80 hover:border-muted hover:bg-surface focus-visible:outline-border inline-flex items-center gap-1.5 rounded-[3px] border px-3 py-1.5 text-xs font-semibold transition-all duration-300 ease-out focus-visible:outline-1 focus-visible:outline-offset-2 disabled:opacity-40 ${
 							isSubmitting ? "disabled:cursor-wait" : "disabled:cursor-not-allowed"
 						} ${hasContent ? "translate-y-0 opacity-100" : "pointer-events-none translate-y-1 opacity-0"}`}>
 						<span>{isSubmitting ? "Sending…" : "Send"}</span>
