@@ -6,7 +6,6 @@ const sentWindowMs = 5 * 60 * 1000;
 const draftKey = "contact-form-draft";
 const draftFields = ["name", "contact", "message"] as const;
 const maxMessageLength = 1000;
-const counterShowThreshold = 800;
 
 const greetings = ["Hi Anton,", "Hey Anton,", "Hello Anton,", "Hi there, Anton,"];
 const replyPhrases = ["You can reach me at", "Find me at", "Drop me a reply at", "My email is"];
@@ -21,7 +20,6 @@ export default function ContactForm() {
 
 	const remainingChars = maxMessageLength - messageLength;
 	const isOverLimit = remainingChars < 0;
-	const showCounter = messageLength > counterShowThreshold;
 
 	const resizeMessage = () => {
 		const el = messageRef.current;
@@ -169,12 +167,10 @@ export default function ContactForm() {
 						placeholder="What’s on your mind?"
 						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl focus:outline-none"
 					/>
-					{showCounter && (
+					{isOverLimit && (
 						<p
 							aria-live="polite"
-							className={`mt-1 text-right text-xs tabular-nums transition-colors ${
-								isOverLimit ? "font-medium text-red-600 dark:text-red-400" : "text-subtle"
-							}`}>
+							className="mt-1 text-right text-xs font-medium text-red-600 tabular-nums dark:text-red-400">
 							{remainingChars}
 						</p>
 					)}
