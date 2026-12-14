@@ -171,6 +171,15 @@ export default function ContactForm() {
 						placeholder="What’s on your mind?"
 						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl focus:outline-none"
 					/>
+					{showCounter && (
+						<p
+							aria-live="polite"
+							className={`mt-1 text-right text-xs tabular-nums transition-colors ${
+								isCounterWarning ? "font-medium text-red-600 dark:text-red-400" : "text-subtle"
+							}`}>
+							{remainingChars}
+						</p>
+					)}
 				</div>
 				<div className="font-handwritten flex flex-col items-start gap-1 text-xl sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
 					<label htmlFor="contact" className="text-muted">
@@ -217,15 +226,6 @@ export default function ContactForm() {
 						}>
 						{status.type === "error" ? status.message : ""}
 					</div>
-					{showCounter && (
-						<span
-							aria-live="polite"
-							className={`text-xs tabular-nums transition-colors ${
-								isCounterWarning ? "font-medium text-red-600 dark:text-red-400" : "text-subtle"
-							}`}>
-							{remainingChars}
-						</span>
-					)}
 					<button
 						type="submit"
 						disabled={isSubmitting || isOverLimit}
