@@ -5,8 +5,8 @@ import PageLayout from "../layouts/PageLayout.astro";
 <PageLayout
 	title="About"
 	summary="Product engineer based in Stockholm, building at Sana Labs and writing notes on engineering, AI, productivity, and ideas.">
-	<article class="space-y-12">
-		<header class="flex flex-col items-start gap-6 sm:flex-row sm:items-center sm:gap-8">
+	<article class="space-y-8 sm:space-y-10">
+		<header class="flex items-center gap-5 sm:gap-8">
 			<div class="about-photo-stage shrink-0">
 				<div class="about-photo-frame">
 					<img
@@ -14,13 +14,15 @@ import PageLayout from "../layouts/PageLayout.astro";
 						alt="Anton Niklasson holding a camera outdoors"
 						width="144"
 						height="144"
-						class="block h-32 w-32 rounded-[1px] object-cover sm:h-36 sm:w-36"
+						class="block h-24 w-24 rounded-[1px] object-cover sm:h-36 sm:w-36"
 					/>
 				</div>
 			</div>
 
-			<div class="space-y-3">
-				<h2 class="font-handwritten text-3xl text-heading">Hey, I’m Anton.</h2>
+			<div class="min-w-0 flex-1 space-y-2 sm:space-y-3">
+				<h2 class="font-handwritten text-3xl text-heading">
+					Hey<span class="sm:hidden">.</span><span class="hidden sm:inline">, I’m Anton.</span>
+				</h2>
 				<p class="text-sm leading-relaxed text-foreground">
 					I’m a product engineer based in Stockholm, Sweden. Since 2021 I’ve been building at{" "}
 					<a
@@ -103,7 +105,7 @@ import PageLayout from "../layouts/PageLayout.astro";
 
 	.about-photo-frame {
 		background: #ffffff;
-		padding: 6px 6px 28px;
+		padding: 5px 5px 22px;
 		border-radius: 2px;
 		border: 1px solid rgb(0 0 0 / 0.08);
 		box-shadow:
@@ -114,6 +116,12 @@ import PageLayout from "../layouts/PageLayout.astro";
 		transition:
 			transform 300ms ease,
 			box-shadow 300ms ease;
+	}
+
+	@media (min-width: 640px) {
+		.about-photo-frame {
+			padding: 6px 6px 28px;
+		}
 	}
 
 	.about-photo-frame:hover {
