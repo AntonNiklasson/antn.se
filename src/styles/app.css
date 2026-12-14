@@ -67,15 +67,16 @@ body {
 }
 
 @font-face {
-	font-family: "Patrick Hand";
-	src: url("/fonts/PatrickHand-Regular.ttf") format("truetype");
+	font-family: "Caveat";
+	src: url("/fonts/Caveat.ttf") format("truetype");
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 400 700;
 	font-display: swap;
+	size-adjust: 115%;
 }
 
 .font-handwritten {
-	font-family: "Patrick Hand", cursive;
+	font-family: "Caveat", cursive;
 }
 
 .contact-paper {
