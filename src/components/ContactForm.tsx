@@ -11,9 +11,17 @@ const replyPhrases = ["You can reach me at", "Find me at", "Drop me a reply at",
 
 export default function ContactForm() {
 	const formRef = useRef<HTMLFormElement>(null);
+	const messageRef = useRef<HTMLTextAreaElement>(null);
 	const [greeting, setGreeting] = useState(greetings[0]);
 	const [replyPhrase, setReplyPhrase] = useState(replyPhrases[0]);
 	const [hasContent, setHasContent] = useState(false);
+
+	const resizeMessage = () => {
+		const el = messageRef.current;
+		if (!el) return;
+		el.style.height = "auto";
+		el.style.height = `${el.scrollHeight}px`;
+	};
 
 	const checkHasContent = () => {
 		if (!formRef.current) return;
@@ -52,6 +60,7 @@ export default function ContactForm() {
 		setGreeting(greetings[Math.floor(Math.random() * greetings.length)]);
 		setReplyPhrase(replyPhrases[Math.floor(Math.random() * replyPhrases.length)]);
 		checkHasContent();
+		resizeMessage();
 	}, []);
 
 	const [isSubmitting, setIsSubmitting] = useState(false);
@@ -61,6 +70,7 @@ export default function ContactForm() {
 	}>({ type: null, message: "" });
 
 	const saveDraft = () => {
+		resizeMessage();
 		if (!formRef.current) return;
 		const data = new FormData(formRef.current);
 		setHasContent(draftFields.some((name) => String(data.get(name) ?? "").trim().length > 0));
@@ -90,6 +100,7 @@ export default function ContactForm() {
 			if (response.ok) {
 				form.reset();
 				setHasContent(false);
+				resizeMessage();
 				try {
 					localStorage.setItem(sentKey, String(Date.now()));
 					localStorage.removeItem(draftKey);
@@ -140,13 +151,14 @@ export default function ContactForm() {
 						Message
 					</label>
 					<textarea
+						ref={messageRef}
 						id="message"
 						name="message"
 						required
 						maxLength={1000}
 						rows={4}
 						placeholder="What’s on your mind?"
-						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none border-0 bg-transparent p-0 text-xl focus:outline-none"
+						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl focus:outline-none"
 					/>
 				</div>
 				<div className="font-handwritten flex flex-col items-start gap-1 text-xl sm:flex-row sm:flex-wrap sm:items-baseline sm:gap-x-2">
