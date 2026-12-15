@@ -18,6 +18,7 @@ const resumeSchema = z.object({
 			title: z.string(),
 			organization: z.string(),
 			logo: z.string().optional(),
+			tags: z.array(z.string()).optional(),
 			time: z.object({
 				from: z.object({
 					month: z.number(),
