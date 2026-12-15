@@ -24,29 +24,29 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
 
 					return (
 						<article key={index} className="space-y-4">
-							<header className="flex items-center gap-5">
+							<header className="flex items-center gap-3 sm:gap-5">
 								{exp.logo && (
-									<div className="flex size-[34px] shrink-0 items-center justify-center rounded-lg bg-white p-1.5 ring-1 ring-black/15 dark:ring-black/5">
+									<div className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-white p-1 ring-1 ring-black/15 sm:size-[34px] sm:p-1.5 dark:ring-black/5">
 										<img
 											src={`/logos/${exp.logo}`}
 											alt=""
 											width={22}
 											height={22}
 											loading="lazy"
-											className="size-[22px] object-contain"
+											className="size-5 object-contain sm:size-[22px]"
 										/>
 									</div>
 								)}
-								<div className="flex min-w-0 flex-1 flex-col gap-1 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
-									<div className="flex flex-col">
+								<div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 gap-y-1 sm:gap-x-4">
+									<div className="flex min-w-0 flex-col sm:row-span-2">
 										<h3 className="text-heading hover:text-foreground text-lg font-medium">
 											{exp.organization}
 										</h3>
 										<h4 className="text-subtle text-sm">{exp.title}</h4>
 									</div>
-									<div className="flex shrink-0 flex-col items-start gap-1.5 sm:items-end">
+									<div className="contents">
 										{exp.tags && exp.tags.length > 0 && (
-											<div className="flex flex-wrap gap-2 sm:justify-end">
+											<div className="col-start-1 row-start-2 flex flex-wrap gap-2 sm:col-start-2 sm:row-start-1 sm:justify-end">
 												{exp.tags.map((tag) => (
 													<span
 														key={tag}
@@ -56,8 +56,10 @@ export const ExperienceSection: React.FC<ExperienceSectionProps> = ({ experience
 												))}
 											</div>
 										)}
-										<div className="text-subtle text-xs font-bold">
-											{formattedStart} – {formattedEnd}
+										<div className="text-subtle col-start-2 row-span-2 row-start-1 flex flex-col items-end text-xs font-bold whitespace-nowrap sm:row-span-1 sm:row-start-2 sm:block">
+											<span>{formattedStart}</span>
+											<span className="sr-only sm:not-sr-only"> – </span>
+											<span>{formattedEnd}</span>
 										</div>
 									</div>
 								</div>
