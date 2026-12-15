@@ -67,22 +67,34 @@ body {
 }
 
 @font-face {
-	font-family: "Patrick Hand";
-	src: url("/fonts/PatrickHand-Regular.ttf") format("truetype");
+	font-family: "Caveat";
+	src: url("/fonts/Caveat.ttf") format("truetype");
 	font-style: normal;
-	font-weight: 400;
+	font-weight: 400 700;
 	font-display: swap;
+	size-adjust: 115%;
 }
 
 .font-handwritten {
-	font-family: "Patrick Hand", cursive;
+	font-family: "Caveat", cursive;
 }
 
 .contact-paper {
-	border: 1px solid color-mix(in srgb, var(--color-border) 40%, transparent);
-	border-radius: 2px 5px 3px 1px;
-	background: var(--color-background);
+	border: 1px solid color-mix(in srgb, var(--color-border) 50%, transparent);
+	border-radius: 10px;
+	background: #fcfbf9;
 	box-shadow:
-		0 2px 3px rgb(0 0 0 / 0.03),
-		0 10px 28px rgb(0 0 0 / 0.04);
+		0 1px 2px rgb(0 0 0 / 0.04),
+		0 10px 26px -8px rgb(0 0 0 / 0.09),
+		0 22px 44px -18px rgb(0 0 0 / 0.06);
+}
+
+@media (prefers-color-scheme: dark) {
+	.contact-paper {
+		background: color-mix(in srgb, var(--color-surface) 38%, var(--color-background));
+		border-color: color-mix(in srgb, var(--color-border) 35%, transparent);
+		box-shadow:
+			0 1px 0 inset rgb(255 255 255 / 0.04),
+			0 12px 30px -10px rgb(0 0 0 / 0.55);
+	}
 }

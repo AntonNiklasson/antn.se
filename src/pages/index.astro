@@ -1,33 +1,47 @@
 ---
 import { getCollection } from "astro:content";
+import NoteList from "../components/NoteList.astro";
 import PageLayout from "../layouts/PageLayout.astro";
-import { formatDate } from "../utils/format-date";
 
-const posts = (await getCollection("blog")).sort((a, b) => {
-	return new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf();
-});
+const latestPosts = (await getCollection("blog"))
+	.sort((a, b) => {
+		return new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf();
+	})
+	.slice(0, 3);
 ---
 
 <PageLayout>
-	<ul class="space-y-8">
-		{
-			posts.map((post) => (
-				<li class="flex flex-col gap-y-1">
-					<a
-						class="block text-muted transition hover:text-foreground"
-						href={`/${post.slug}`}>
-						<h2 class="text-sm text-foreground">{post.data.title}</h2>
-					</a>
-					{post.data.excerpt && (
-						<p class="text-xs text-muted">{post.data.excerpt}</p>
-					)}
-					<time
-						class="text-xs text-subtle"
-						datetime={post.data.date.toISOString()}>
-						{formatDate(post.data.date)}
-					</time>
-				</li>
-			))
-		}
-	</ul>
+	<section class="mb-12 space-y-2 border-b border-border/50 pb-10">
+		<p class="font-handwritten text-2xl text-heading">Hey, I’m Anton.</p>
+		<p class="text-sm leading-relaxed text-muted">
+			Product engineer in Stockholm, currently building at{" "}
+			<a
+				href="https://sana.ai"
+				class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+				>Sana</a
+			>. I care about thoughtful UI, how teams work together, and tinkering with tools and AI
+			workflows. This is where I collect notes along the way.
+		</p>
+		<p class="pt-0.5 text-xs">
+			<a
+				href="/about"
+				class="font-medium text-subtle transition hover:text-heading">
+				More about me &rarr;
+			</a>
+		</p>
+	</section>
+
+	<section aria-labelledby="notes-heading" class="space-y-8">
+		<div class="flex items-baseline justify-between gap-4">
+			<h2 id="notes-heading" class="text-xs font-semibold tracking-wider text-subtle uppercase">
+				Latest notes
+			</h2>
+			<a
+				href="/notes"
+				class="text-xs font-medium text-subtle transition hover:text-heading">
+				All notes &rarr;
+			</a>
+		</div>
+		<NoteList posts={latestPosts} headingTag="h3" />
+	</section>
 </PageLayout>

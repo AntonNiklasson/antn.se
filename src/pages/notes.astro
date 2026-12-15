@@ -1,0 +1,13 @@
+---
+import { getCollection } from "astro:content";
+import NoteList from "../components/NoteList.astro";
+import PageLayout from "../layouts/PageLayout.astro";
+
+const posts = (await getCollection("blog")).sort((a, b) => {
+	return new Date(b.data.date).valueOf() - new Date(a.data.date).valueOf();
+});
+---
+
+<PageLayout title="Notes" summary="Notes on product engineering, AI, productivity, and ideas.">
+	<NoteList posts={posts} />
+</PageLayout>

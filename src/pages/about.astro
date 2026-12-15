@@ -1,0 +1,133 @@
+---
+import PageLayout from "../layouts/PageLayout.astro";
+---
+
+<PageLayout
+	title="About"
+	summary="Product engineer based in Stockholm, building at Sana Labs and writing notes on engineering, AI, productivity, and ideas.">
+	<article class="space-y-5">
+		<header class="flex items-center gap-5 sm:gap-8">
+			<div class="about-photo-stage shrink-0">
+				<div class="about-photo-frame">
+					<img
+						src="/anton.jpg"
+						alt="Anton Niklasson holding a camera outdoors"
+						width="144"
+						height="144"
+						class="block h-24 w-24 rounded-[1px] object-cover sm:h-36 sm:w-36"
+					/>
+				</div>
+			</div>
+
+			<div class="min-w-0 flex-1 space-y-2 sm:space-y-3">
+				<h2 class="font-handwritten text-3xl text-heading">
+					Hey<span class="sm:hidden">.</span><span class="hidden sm:inline">, I’m Anton.</span>
+				</h2>
+				<p class="text-sm leading-relaxed text-foreground">
+					I’m a product engineer based in Stockholm, Sweden. Since 2021 I’ve been building at{" "}
+					<a
+						href="https://sana.ai"
+						class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+						>Sana</a
+					>, working across the stack with a soft spot for UI engineering, design systems, and
+					making design and engineering feel like one craft.
+				</p>
+			</div>
+		</header>
+
+		<div class="space-y-5 text-sm leading-relaxed text-foreground">
+			<p>
+				Before joining Sana, I spent a few years freelancing and working with product teams at
+				places like Milkywire, Klarna, and Bonnier News. Along the way I realized I care just as
+				much about <em>how</em> a team works together as what it ships: clear communication,
+				thoughtful tooling, and an environment where people feel heard. If you’re curious about the
+				timeline and details, there’s a full{" "}
+				<a
+					href="/resume"
+					class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+					>resume</a
+				>{" "}
+				here too.
+			</p>
+
+			<p>
+				I spend a lot of time tinkering with tools and workflows, from Neovim, Raycast, and
+				Obsidian to{" "}
+				<a
+					href="/personal-ai-assistants"
+					class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+					>personal AI assistants</a
+				>{" "}
+				and new ways of building software with AI. I’m especially drawn to setups that strip away
+				friction so you can spend more energy on the interesting problems.
+			</p>
+
+			<p>
+				I treat this site as a notebook in public, a place to think out loud, test ideas, and{" "}
+				<a
+					href="/default-to-sharing"
+					class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+					>default to sharing</a
+				>. Most posts are snapshots of what I’m exploring in product engineering, tooling, and
+				workflows at the time.
+			</p>
+
+			<p>
+				If something here resonated, or you just want to say hi, I’d love to hear from you.{" "}
+				<a
+					href="/contact"
+					class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+					>Drop me a note</a
+				>{" "}
+				or find me on{" "}
+				<a
+					href="https://github.com/antonniklasson"
+					class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+					>GitHub</a
+				>{" "}
+				and{" "}
+				<a
+					href="https://www.linkedin.com/in/antonniklasson"
+					class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
+					>LinkedIn</a
+				>.
+			</p>
+
+			<p class="font-handwritten pt-2 text-xl text-muted">Anton</p>
+		</div>
+	</article>
+</PageLayout>
+
+<style>
+	.about-photo-stage {
+		perspective: 550px;
+	}
+
+	.about-photo-frame {
+		background: #ffffff;
+		padding: 5px 5px 22px;
+		border-radius: 2px;
+		border: 1px solid rgb(0 0 0 / 0.08);
+		box-shadow:
+			0 12px 26px -10px rgb(0 0 0 / 0.28),
+			0 3px 8px -2px rgb(0 0 0 / 0.12);
+		transform: rotateY(14deg) rotateX(3deg) rotateZ(-2.5deg);
+		transform-style: preserve-3d;
+		transition:
+			transform 300ms ease,
+			box-shadow 300ms ease;
+	}
+
+	@media (min-width: 640px) {
+		.about-photo-frame {
+			padding: 6px 6px 28px;
+		}
+	}
+
+	.about-photo-frame:hover {
+		transform: rotateY(4deg) rotateX(1deg) rotateZ(-0.5deg);
+		box-shadow:
+			0 16px 32px -10px rgb(0 0 0 / 0.32),
+			0 4px 10px -2px rgb(0 0 0 / 0.14);
+	}
+</style>
