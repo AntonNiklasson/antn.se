@@ -166,7 +166,7 @@ export default function ContactForm() {
 						required
 						rows={4}
 						placeholder="What’s on your mind?"
-						className="font-handwritten contact-paper-lines text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl focus:outline-none"
+						className="font-handwritten text-foreground placeholder:text-subtle/70 block min-h-36 w-full resize-none overflow-hidden border-0 bg-transparent p-0 text-xl leading-relaxed focus:outline-none"
 					/>
 					<div
 						aria-hidden={!isOverLimit}

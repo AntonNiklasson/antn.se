@@ -98,15 +98,3 @@ body {
 			0 12px 30px -10px rgb(0 0 0 / 0.55);
 	}
 }
-
-.contact-paper-lines {
-	background-image: repeating-linear-gradient(
-		to bottom,
-		transparent 0,
-		transparent 35px,
-		color-mix(in srgb, var(--color-border) 28%, transparent) 35px,
-		color-mix(in srgb, var(--color-border) 28%, transparent) 36px
-	);
-	background-position: 0 2px;
-	line-height: 36px;
-}
