@@ -6,6 +6,7 @@ intro: |
 experiences:
     - title: Superintelligence for work
       organization: Sana Labs
+      logo: sana.svg
       time:
           from:
               month: 4
@@ -26,7 +27,7 @@ experiences:
 
     - title: Frontend Engineering
       organization: Milkywire
-      logo: milkywire.jpg
+      logo: milkywire.png
       time:
           from:
               month: 9
@@ -48,50 +49,28 @@ experiences:
           - node.js
           - TDD
 
-    - title: Personalization
+    - title: Personalization & Financial Insights
       organization: Klarna
-      logo: klarna.png
+      logo: klarna.svg
       time:
           from:
-              month: 12
+              month: 6
               year: 2019
           to:
               month: 9
               year: 2020
       description: |
-          Part of a cross-functional team providing inspiration, recommendation and fresh content to millions of users.
+          Worked across teams building personalized recommendations and financial insights for millions of users, from content discovery to spending trends and weekly reports.
       contributions:
-          - Built editorial content management system from scratch
-          - Created tools for collecting user interests and profiles
-          - Designed system architecture for content matching across teams
-      tech:
-          - react
-          - node.js
-          - sequelize
-          - postgres
-          - jest
-
-    - title: Insights and Visualization
-      organization: Klarna
-      logo: klarna.png
-      time:
-          from:
-              month: 06
-              year: 2019
-          to:
-              month: 12
-              year: 2019
-      description: |
-          Part of a team building financial insights like spending trends and weekly reports to help users understand their personal finance.
-      contributions:
-          - Built UI for both native apps and web
-          - Set up A/B testing infrastructure
-          - Optimized queue system publishing
+          - Built an editorial content management system and tools for collecting user interests and profiles
+          - Designed content matching architecture across teams and optimized queue-based publishing
+          - Built financial insights UI for web and native apps, and set up A/B testing infrastructure
       tech:
           - react
           - react native
           - storybook
           - node.js
+          - sequelize
           - postgres
           - jest
           - visual regression testing
@@ -121,7 +100,7 @@ experiences:
 
     - title: Frontend Engineering
       organization: Bonnier News
-      logo: bonniernews.png
+      logo: bonnier-news.png
       time:
           from:
               month: 6
@@ -145,52 +124,7 @@ experiences:
           - docker
           - webpack
 
-    - title: Frontend Engineering
-      organization: Accedo
-      logo: accedo.png
-      time:
-          from:
-              month: 1
-              year: 2017
-          to:
-              month: 6
-              year: 2017
-      description: |
-          I was part of a distributed cross-platform team that developed the various applications for MBC Shahid, a huge player within the arabic media market.
-
-          The main challenges included making conscious decisions on the frontend to adapt to their massive scale, while at the same time delivering a modern and feature-rich platform.
-      tech:
-          - react
-          - redux
-          - css modules
-          - jest
-
-    - title: App Development
-      organization: Accedo
-      logo: accedo.png
-      time:
-          from:
-              month: 8
-              year: 2016
-          to:
-              month: 1
-              year: 2017
-      description: |
-          Built a Chromecast receiver application from scratch, focused on minimizing startup time compared to other streaming platforms.
-      contributions:
-          - Developed Chromecast receiver application from scratch
-          - Implemented server-rendered React for fast startup
-          - Designed aggressive response caching strategy
-      tech:
-          - react
-          - redux
-          - server-side rendering
-          - jest
-          - node.js
-          - chromecast
-          - webpack
-
-    - title: Evaluating React Native
+    - title: Frontend & App Development
       organization: Accedo
       logo: accedo.png
       time:
@@ -198,22 +132,32 @@ experiences:
               month: 2
               year: 2016
           to:
-              month: 8
-              year: 2016
+              month: 6
+              year: 2017
       description: |
-          As part of a larger suite of white-label products I contributed to the development of a prototype for a video streaming application in React Native.
-
-          The intention of the project was to figure out how to apply React Native in a larger software organization and pre-existing products.
+          Built video streaming experiences across web, mobile, and Chromecast, working in distributed teams on MBC Shahid and white-label products.
+      contributions:
+          - Developed cross-platform applications for MBC Shahid, balancing scale with a modern, feature-rich experience
+          - Built a Chromecast receiver from scratch, using server-rendered React and response caching to minimize startup time
+          - Prototyped a React Native streaming app to evaluate its use across an existing software organization and product suite
       tech:
           - react
           - redux
           - react native
+          - css modules
+          - server-side rendering
+          - jest
+          - node.js
+          - chromecast
+          - webpack
           - android
           - ios
 
-    - title: Cross-platform game development
+    - title: Game Development
       organization: Attentec
-      logo: attentec.jpg
+      logo: attentec.png
+      tags:
+          - Summer internship
       time:
           from:
               month: 6
@@ -234,7 +178,9 @@ experiences:
 
     - title: WebGL Explorations
       organization: Per & Per
-      logo: 2xper.png
+      logo: per-and-per.png
+      tags:
+          - Summer internship
       time:
           from:
               month: 6
