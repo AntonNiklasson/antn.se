@@ -5,10 +5,9 @@ import { formatDate } from "../utils/format-date";
 
 type Props = CollectionEntry<"blog">["data"] & {
 	id: string;
-	related?: CollectionEntry<"blog">[];
 };
 
-const { id, title, date, lastUpdate, related } = Astro.props;
+const { id, title, date, lastUpdate } = Astro.props;
 const slug = id.replace(/\.md$/, "");
 const image = `/${slug}/cover.png`;
 ---
@@ -39,23 +38,4 @@ const image = `/${slug}/cover.png`;
 			<slot />
 		</div>
 	</article>
-
-	{
-		related && related.length > 0 && (
-			<nav class="mt-20 border-t border-border pt-8">
-				<h2 class="text-sm text-muted mb-4">Similar notes:</h2>
-				<ul class="list-disc ml-8">
-					{related.map((post) => (
-						<li>
-							<a
-								class="text-sm text-foreground transition hover:text-heading"
-								href={`/${post.slug}`}>
-								{post.data.title}
-							</a>
-						</li>
-					))}
-				</ul>
-			</nav>
-		)
-	}
 </PageLayout>
