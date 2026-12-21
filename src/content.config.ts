@@ -1,6 +1,9 @@
-import { defineCollection, z } from "astro:content";
+import { defineCollection } from "astro:content";
+import { glob } from "astro/loaders";
+import { z } from "astro/zod";
 
 const blog = defineCollection({
+	loader: glob({ pattern: ["**/*.md", "!**/_*.md", "!**/_*/**"], base: "./src/content/blog" }),
 	schema: z.object({
 		title: z.string(),
 		summary: z.string().optional(),
@@ -51,7 +54,7 @@ const resumeSchema = z.object({
 });
 
 const resume = defineCollection({
-	type: "data",
+	loader: glob({ pattern: "**/*.{yaml,yml}", base: "./src/content/resume" }),
 	schema: resumeSchema,
 });
 

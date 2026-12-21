@@ -1,5 +1,5 @@
 ---
-import { ViewTransitions } from "astro:transitions";
+import { ClientRouter } from "astro:transitions";
 import Analytics from "../components/Analytics.astro";
 import BaseHead from "../components/BaseHead.astro";
 import ParticleBackground from "../components/ParticleBackground.astro";
@@ -12,34 +12,25 @@ type Props = {
 };
 
 const { title, summary, image } = Astro.props as Props;
-
 ---
 
 <!doctype html>
 <html lang="en" class="h-full">
 	<head>
-		<BaseHead
-			title={`${title ?? "anton niklasson"} | antn.se`}
-			description={summary}
-			image={image}
-		/>
+		<BaseHead title={`${title ?? "anton niklasson"} | antn.se`} description={summary} image={image} />
 
 		<Analytics />
-		<ViewTransitions />
+		<ClientRouter />
 	</head>
 
-	<body transition:animate="none" class="relative isolate mx-auto my-0 min-h-full w-full bg-background">
+	<body transition:animate="none" class="bg-background relative isolate mx-auto my-0 min-h-full w-full">
 		<ParticleBackground />
-		<header
-			transition:name="fade"
-			id="site-header"
-			class="sticky top-0 z-50 w-full">
-			<div
-				class="mx-auto flex max-w-[65ch] flex-col items-start gap-2 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-0">
+		<header transition:name="fade" id="site-header" class="sticky top-0 z-50 w-full">
+			<div class="mx-auto flex max-w-[65ch] flex-col items-start gap-2 px-4 py-5 sm:flex-row sm:items-center sm:justify-between sm:px-0">
 				<h1 class="text-xl font-extrabold">
-					<a href="/" class="flex items-center gap-3 text-heading transition"
-						>anton niklasson.</a
-					>
+					<a href="/" class="text-heading flex items-center gap-3 transition">
+						anton niklasson.
+					</a>
 				</h1>
 
 				<NavLinks currentPath={Astro.url.pathname} client:load />

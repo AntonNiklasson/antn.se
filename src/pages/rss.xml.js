@@ -6,7 +6,7 @@ export async function GET(context) {
 	const feedItems = posts.map((post) => ({
 		title: post.data.title,
 		pubDate: post.data.date,
-		link: `/${post.slug}`,
+		link: `/${post.id}`,
 	}));
 
 	return rss({

@@ -1,3 +1,4 @@
+import fs from "node:fs";
 import satori from "satori";
 import { Resvg } from "@resvg/resvg-js";
 import parseFrontmatter from "gray-matter";

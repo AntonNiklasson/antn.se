@@ -1,15 +1,15 @@
 ---
-import { getCollection } from "astro:content";
+import { getCollection, render } from "astro:content";
 import BlogPost from "../layouts/BlogPost.astro";
 
 const slug = Astro.params.slug!;
 const allPosts = await getCollection("blog");
-const post = allPosts.find((p) => p.slug === slug);
+const post = allPosts.find((p) => p.id === slug);
 if (!post) {
 	throw new Error(`Post not found: ${slug}`);
 }
 
-const { Content } = await post.render();
+const { Content } = await render(post);
 ---
 
 <BlogPost id={post.id} {...post.data}>

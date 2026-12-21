@@ -1,8 +1,8 @@
-import { z } from "astro:content";
+import { z } from "astro/zod";
 
 const envSchema = z.object({
 	RESEND_API_KEY: z.string().min(1, "RESEND_API_KEY is required"),
-	CONTACT_EMAIL: z.string().email("CONTACT_EMAIL must be a valid email address"),
+	CONTACT_EMAIL: z.email("CONTACT_EMAIL must be a valid email address"),
 });
 
 export type Env = z.infer<typeof envSchema>;

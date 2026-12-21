@@ -15,22 +15,17 @@ const image = `/${slug}/cover.png`;
 <PageLayout title={title} image={image}>
 	<article class="relative space-y-8">
 		<header class="flex flex-col items-center gap-y-2 text-center">
-			<h1 class="text-2xl">
-				{title}
-			</h1>
+			<h1 class="text-2xl">{title}</h1>
 
 			<div class="flex flex-col items-center gap-y-1">
-				<time class="semibold text-sm text-muted" datetime={date.toISOString()}>
+				<time class="semibold text-muted text-sm" datetime={date.toISOString()}>
 					{formatDate(date)}
 				</time>
-				{
-					lastUpdate && (
-						<p class="text-xs text-muted">
-							<span>updated</span>{" "}
-							<time datetime={lastUpdate.toISOString()}>{formatDate(lastUpdate)}</time>
-						</p>
-					)
-				}
+				{lastUpdate && (
+					<p class="text-muted text-xs">
+						<span>updated</span> <time datetime={lastUpdate.toISOString()}>{formatDate(lastUpdate)}</time>
+					</p>
+				)}
 			</div>
 		</header>
 
