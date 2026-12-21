@@ -1,6 +1,6 @@
 import React from "react";
 import ReactMarkdown from "react-markdown";
-import type { ResumeData } from "../../content/config";
+import type { ResumeData } from "../../content.config";
 import { ExperienceSection } from "./ExperienceSection";
 
 interface ResumeProps {

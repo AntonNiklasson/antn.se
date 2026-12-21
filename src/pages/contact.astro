@@ -5,23 +5,26 @@ import ContactForm from "../components/ContactForm";
 
 <PageLayout title="Contact" summary="Get in touch">
 	<div class="space-y-10">
-		<p class="text-sm text-muted">
+		<p class="text-muted text-sm">
 			Find me on{" "}
 			<a
 				href="https://www.linkedin.com/in/antonniklasson"
-				class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
-				>LinkedIn</a
-			>,{" "}
+				class="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4 transition">
+				LinkedIn
+			</a>
+			,{" "}
 			<a
 				href="https://x.com/antonniklasson"
-				class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
-				>X</a
-			>, or{" "}
+				class="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4 transition">
+				X
+			</a>
+			, or{" "}
 			<a
 				href="https://github.com/antonniklasson"
-				class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
-				>GitHub</a
-			>.
+				class="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4 transition">
+				GitHub
+			</a>
+			.
 		</p>
 
 		<ContactForm client:load />

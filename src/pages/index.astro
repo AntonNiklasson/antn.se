@@ -11,21 +11,20 @@ const latestPosts = (await getCollection("blog"))
 ---
 
 <PageLayout>
-	<section class="mb-12 space-y-2 border-b border-border/50 pb-10">
-		<p class="font-handwritten text-2xl text-heading">Hey, I’m Anton.</p>
-		<p class="text-sm leading-relaxed text-muted">
+	<section class="border-border/50 mb-12 space-y-2 border-b pb-10">
+		<p class="font-handwritten text-heading text-2xl">Hey, I’m Anton.</p>
+		<p class="text-muted text-sm leading-relaxed">
 			Product engineer in Stockholm, currently building at{" "}
 			<a
 				href="https://sana.ai"
-				class="text-foreground underline decoration-border underline-offset-4 transition hover:decoration-foreground"
-				>Sana</a
-			>. I care about thoughtful UI, how teams work together, and tinkering with tools and AI
-			workflows. This is where I collect notes along the way.
+				class="text-foreground decoration-border hover:decoration-foreground underline underline-offset-4 transition">
+				Sana
+			</a>
+			. I care about thoughtful UI, how teams work together, and tinkering with tools and AI workflows. This is
+			where I collect notes along the way.
 		</p>
 		<p class="pt-0.5 text-xs">
-			<a
-				href="/about"
-				class="font-medium text-subtle transition hover:text-heading">
+			<a href="/about" class="text-subtle hover:text-heading font-medium transition">
 				More about me &rarr;
 			</a>
 		</p>
@@ -33,12 +32,10 @@ const latestPosts = (await getCollection("blog"))
 
 	<section aria-labelledby="notes-heading" class="space-y-8">
 		<div class="flex items-baseline justify-between gap-4">
-			<h2 id="notes-heading" class="text-xs font-semibold tracking-wider text-subtle uppercase">
+			<h2 id="notes-heading" class="text-subtle text-xs font-semibold tracking-wider uppercase">
 				Latest notes
 			</h2>
-			<a
-				href="/notes"
-				class="text-xs font-medium text-subtle transition hover:text-heading">
+			<a href="/notes" class="text-subtle hover:text-heading text-xs font-medium transition">
 				All notes &rarr;
 			</a>
 		</div>

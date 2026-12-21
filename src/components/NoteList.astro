@@ -12,21 +12,15 @@ const Heading = headingTag;
 ---
 
 <ul class="space-y-8">
-	{
-		posts.map((post) => (
-			<li class="flex flex-col gap-y-1">
-				<a
-					class="block text-muted transition hover:text-foreground"
-					href={`/${post.slug}`}>
-					<Heading class="text-sm text-foreground">{post.data.title}</Heading>
-				</a>
-				{post.data.excerpt && <p class="text-xs text-muted">{post.data.excerpt}</p>}
-				<time
-					class="text-xs text-subtle"
-					datetime={post.data.date.toISOString()}>
-					{formatDate(post.data.date)}
-				</time>
-			</li>
-		))
-	}
+	{posts.map((post) => (
+		<li class="flex flex-col gap-y-1">
+			<a class="text-muted hover:text-foreground block transition" href={`/${post.id}`}>
+				<Heading class="text-foreground text-sm">{post.data.title}</Heading>
+			</a>
+			{post.data.excerpt && <p class="text-muted text-xs">{post.data.excerpt}</p>}
+			<time class="text-subtle text-xs" datetime={post.data.date.toISOString()}>
+				{formatDate(post.data.date)}
+			</time>
+		</li>
+	))}
 </ul>

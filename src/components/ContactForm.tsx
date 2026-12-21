@@ -90,7 +90,7 @@ export default function ContactForm() {
 		}
 	};
 
-	const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+	const handleSubmit = async (e: React.SubmitEvent<HTMLFormElement>) => {
 		e.preventDefault();
 
 		if (isSubmitting || status.type === "success" || !hasContent || isOverLimit) return;

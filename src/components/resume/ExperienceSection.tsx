@@ -1,5 +1,5 @@
 import React from "react";
-import type { Experience } from "../../content/config";
+import type { Experience } from "../../content.config";
 import ReactMarkdown from "react-markdown";
 
 interface ExperienceSectionProps {

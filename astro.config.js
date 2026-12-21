@@ -1,4 +1,5 @@
 import { defineConfig } from "astro/config";
+import { unified } from "@astrojs/markdown-remark";
 import sitemap from "@astrojs/sitemap";
 import { generatePostCovers } from "./scripts/generate-post-covers";
 import vercel from "@astrojs/vercel";
@@ -12,7 +13,9 @@ export default defineConfig({
 	output: "server",
 	adapter: vercel(),
 	markdown: {
-		remarkPlugins: [remarkWikiLinks],
+		processor: unified({
+			remarkPlugins: [remarkWikiLinks],
+		}),
 	},
 	integrations: [sitemap(), react(), generatePostCovers()],
 	vite: {
